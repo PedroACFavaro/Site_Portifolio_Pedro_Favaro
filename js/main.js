@@ -366,7 +366,7 @@
     introSticky.style.setProperty('--w0', w0.toFixed(1) + 'px');
     introSticky.style.setProperty('--h0', h0.toFixed(1) + 'px');
     // a próxima seção sobe o tanto que a saída amortecida adianta o conteúdo
-    if (!reduceMotion) intro.style.marginBottom = (-introBox.Lr / 2).toFixed(1) + 'px';
+    intro.style.marginBottom = (-introBox.Lr / 2).toFixed(1) + 'px';
   }
   measureIntro();
   window.addEventListener('resize', measureIntro, { passive: true });
@@ -376,7 +376,7 @@
   })();
 
   function updateIntro() {
-    if (!intro || reduceMotion) return;
+    if (!intro) return;
     var r = intro.getBoundingClientRect();
     var b = introBox;
     if (r.bottom < -50 || r.top > b.sh + 50) return;
