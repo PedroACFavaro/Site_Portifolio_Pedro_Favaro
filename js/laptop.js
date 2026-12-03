@@ -174,8 +174,21 @@
     screen.add(cssObj);
 
     // a imagem dos projetos tem parallax; a cópia acompanha a real
-    var realImgs = realProjects.querySelectorAll('[data-parallax] img');
+    var realBoxes = realProjects.querySelectorAll('[data-parallax]');
     var cloneImgs = clone.querySelectorAll('[data-parallax] img');
+    var noParallax = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // posição (topo e altura) de cada imagem dentro da seção — igual na cópia e na real
+    var boxTop = [], boxH = [];
+    function measureBoxes() {
+      var top0 = realProjects.getBoundingClientRect().top;
+      for (var i = 0; i < realBoxes.length; i++) {
+        var r = realBoxes[i].getBoundingClientRect();
+        boxTop[i] = r.top - top0; boxH[i] = r.height;
+      }
+    }
+    // fontes/imagens podem mudar a altura dos textos depois do primeiro cálculo
+    window.addEventListener('load', measureBoxes);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBoxes);
 
     // garante que o topo da seção real já terminou de "entrar" quando a troca acontecer
     var revealed = false;
@@ -211,6 +224,7 @@
       // a seção Projetos real sobe pra ficar atrás da cena; no fim ela já está
       // deslocada exatamente o quanto o conteúdo da tela rolou
       section.style.marginBottom = (-(vh + contentScroll(1, section.offsetHeight))).toFixed(1) + 'px';
+      measureBoxes();
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });
@@ -299,8 +313,15 @@
 
       // conteúdo da tela rolando (a seção real faz o mesmo, por trás)
       clone.style.transform = 'translate3d(0,' + (-contentScroll(u, Hs)).toFixed(2) + 'px,0)';
-      for (var i = 0; i < cloneImgs.length && i < realImgs.length; i++) {
-        cloneImgs[i].style.translate = realImgs[i].style.translate;
+      // parallax da cópia calculado pela posição que ela ocupa na tela — mesma
+      // fórmula do main.js, então na troca a imagem real já está no mesmo lugar
+      if (!noParallax) {
+        var shift = contentScroll(u, Hs);
+        for (var i = 0; i < cloneImgs.length && i < boxTop.length; i++) {
+          var y = boxTop[i] - shift, h = boxH[i];
+          var t = Math.max(-1, Math.min(1, (vh / 2 - (y + h / 2)) / (vh / 2 + h / 2)));
+          cloneImgs[i].style.translate = '0 ' + (-7 + t * 6).toFixed(2) + '%';
+        }
       }
       if (!revealed && u > 0.5) revealReal();
 
