@@ -330,13 +330,22 @@
     }
 
     /* ---------- Loop: só desenha com a seção na tela ---------- */
-    var visible = false, rafId = 0;
+    // Só redesenha quando a rolagem/tamanho mudou, e nada depois que a página
+    // real assumiu — senão a cena (e a cópia dos Projetos) roubam quadros da
+    // rolagem e a inércia do Lenis "trava" logo depois do notebook.
+    var visible = false, rafId = 0, lastKey = '';
     function frame(now) {
       rafId = 0;
       if (!visible) return;
-      update();
-      renderer.render(scene, camera);
-      cssRenderer.render(scene, camera);
+      var key = section.getBoundingClientRect().top.toFixed(1) + '|' + vw + '|' + vh;
+      if (key !== lastKey) {
+        lastKey = key;
+        update();
+        if (sticky.style.visibility !== 'hidden') {
+          renderer.render(scene, camera);
+          cssRenderer.render(scene, camera);
+        }
+      }
       rafId = requestAnimationFrame(frame);
     }
     new IntersectionObserver(function (entries) {
