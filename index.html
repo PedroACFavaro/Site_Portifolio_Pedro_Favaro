@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-curitiba.webp" imagesrcset="assets/img/hero-curitiba-m.webp 1200w, assets/img/hero-curitiba.webp 2400w" imagesizes="100vw">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 
@@ -129,13 +129,13 @@
       <p class="label reveal-up">Sobre</p>
       <p class="about-text" data-words>
         Desenvolvo sites, landing pages e sistemas web para pequenas empresas e profissionais autônomos.
-        Cuido do projeto inteiro, do layout ao servidor, e continuo por perto depois da entrega.
+        Cuido do projeto inteiro, do layout ao servidor, e acompanho de perto após a entrega.
       </p>
 
       <div class="services">
         <div class="service reveal-up">
           <h3>Sites e landing pages</h3>
-          <p>Páginas rápidas, que funcionam bem no celular e deixam claro o que você vende e como falar com você.</p>
+          <p>Páginas rápidas para computador e celular, que deixam claro o que você vende e como contatá-lo.</p>
         </div>
         <div class="service reveal-up" style="--d:.08s">
           <h3>Sistemas web</h3>
@@ -157,8 +157,6 @@
   </div>
 
   <!-- ───────────── 3. Formação ───────────── -->
-  <!-- CONFIRMAR: o LinkedIn bloqueia leitura automática. Os itens abaixo são provisórios
-       e precisam ser trocados pelos dados reais (curso, instituição, ano). -->
   <section class="section education" id="formacao">
     <div class="container">
       <div class="section-head">
@@ -166,21 +164,31 @@
         <h2 class="h2" data-split>Formação e cursos</h2>
       </div>
 
+      <!-- Resumo dos certificados (pasta CERTIFICADOS PEDRO FAVARO) -->
       <ul class="edu-list">
         <li class="edu-row reveal-up">
-          <span class="edu-year">2024 — atual</span>
-          <span class="edu-title">Desenvolvimento de Sistemas</span>
-          <span class="edu-place">FIAP</span>
+          <span class="edu-year">2024 — 2025</span>
+          <div class="edu-body">
+            <span class="edu-title">Análise e Desenvolvimento de Sistemas</span>
+            <p class="edu-desc">Tecnólogo, com 6 qualificações profissionais: análise de sistemas e prototipação web, design web, aplicações móveis e inovação com IA e IoT.</p>
+          </div>
+          <span class="edu-logo edu-logo--fiap" role="img" aria-label="FIAP" style="--ar: 272 / 72"></span>
         </li>
         <li class="edu-row reveal-up">
-          <span class="edu-year">2025</span>
-          <span class="edu-title">Java Advanced e Microsserviços</span>
-          <span class="edu-place">FIAP</span>
+          <span class="edu-year">2025 — 2026</span>
+          <div class="edu-body">
+            <span class="edu-title">C#, Node.js e Git</span>
+            <p class="edu-desc">Formação Windows Forms com C# (5 cursos), Node.js com Clean Code e Arquitetura Limpa, e Git e GitHub.</p>
+          </div>
+          <span class="edu-logo edu-logo--alura" role="img" aria-label="Alura" style="--ar: 170 / 72"></span>
         </li>
         <li class="edu-row reveal-up">
-          <span class="edu-year">2024</span>
-          <span class="edu-title">Formações em desenvolvimento web</span>
-          <span class="edu-place">Alura</span>
+          <span class="edu-year">2023</span>
+          <div class="edu-body">
+            <span class="edu-title">Fundamentos de programação</span>
+            <p class="edu-desc">Algoritmos, Python 3 (mundos 1 a 3) e MySQL, somando 200 horas.</p>
+          </div>
+          <span class="edu-logo edu-logo--tall edu-logo--cev" role="img" aria-label="Curso em Vídeo" style="--ar: 303 / 72"></span>
         </li>
       </ul>
 
@@ -209,7 +217,7 @@
 
       <article class="project">
         <div class="project-media" data-parallax>
-          <img src="assets/img/proj-nexhero.webp" alt="Página inicial da NexHero" loading="lazy" width="1440" height="900">
+          <img src="assets/img/proj-nexhero.webp?v=2" alt="Logo da NexHero" loading="lazy" width="1440" height="900">
         </div>
         <div class="project-info">
           <h3 class="project-name reveal-up">NexHero</h3>
@@ -247,13 +255,13 @@
 
       <article class="project project--rev">
         <div class="project-media" data-parallax>
-          <img src="assets/img/proj-salaoideal.webp" alt="Tela de acesso da agenda do Salão Ideal" loading="lazy" width="1440" height="900">
+          <img src="assets/img/proj-marcai.webp" alt="Agenda do salão: uma coluna por profissional com os horários do dia" loading="lazy" width="1440" height="900">
         </div>
         <div class="project-info">
-          <h3 class="project-name reveal-up">Salão Ideal</h3>
-          <p class="project-desc reveal-up">Agenda online para salão de beleza, com login pelo Google e os dados guardados na própria planilha do salão.</p>
-          <ul class="tags reveal-up"><li>JavaScript</li><li>Google Apps Script</li><li>Google Sheets</li></ul>
-          <span class="project-status reveal-up">Uso interno do cliente</span>
+          <h3 class="project-name reveal-up">Agenda para salão de cabeleireiro</h3>
+          <p class="project-desc reveal-up">Sistema online com uma coluna de horários para cada profissional, login pelo Google e os dados guardados na planilha do próprio salão. O mesmo sistema atende vários salões.</p>
+          <ul class="tags reveal-up"><li>JavaScript</li><li>Navegador</li><li>Banco em Google Sheets</li></ul>
+          <span class="project-status reveal-up">Em uso por um salão</span>
         </div>
       </article>
 
@@ -285,13 +293,13 @@
           <span class="partner-avatar" aria-hidden="true">TD</span>
           <div>
             <h3 class="partner-name">Tiago Daniel</h3>
-            <p class="partner-desc">Parceria em projetos para clientes.</p>
+            <p class="partner-desc">Parceria em projetos de langing page para clientes.</p>
           </div>
         </div>
         <div class="partner reveal-up" style="--d:.08s">
           <span class="partner-avatar" aria-hidden="true">V</span>
           <div>
-            <h3 class="partner-name">Victor</h3>
+            <h3 class="partner-name">Victor Trofelli Lavinski</h3>
             <p class="partner-desc">Sócio na NexHero.</p>
           </div>
         </div>
@@ -505,6 +513,6 @@
   window.PF3D = { THREE: THREE, RoundedBoxGeometry: RoundedBoxGeometry, RoomEnvironment: RoomEnvironment, CSS3DRenderer: CSS3DRenderer, CSS3DObject: CSS3DObject };
   window.dispatchEvent(new Event('pf3d-ready'));
 </script>
-<script src="js/laptop.js?v=8"></script>
+<script src="js/laptop.js?v=9"></script>
 </body>
 </html>
