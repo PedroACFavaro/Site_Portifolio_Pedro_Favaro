@@ -427,7 +427,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .intro { position: relative; height: 280vh; }
 .intro-sticky {
   position: sticky; top: 0;
-  height: 100vh; height: 100svh;
+  height: 100vh; height: 100lvh;   /* lvh: cobre a tela mesmo com a barra do navegador recolhida */
   overflow: hidden;
   /* tamanho inicial da foto (o JS recalcula conforme a tela) */
   --w0: min(22vw, 340px);
@@ -558,7 +558,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .device { position: relative; height: 420vh; }
 .device-sticky {
   position: sticky; top: 0;
-  height: 100vh; height: 100svh;
+  height: 100vh; height: 100lvh;   /* lvh: cobre a tela mesmo com a barra do navegador recolhida */
   overflow: hidden;
   z-index: 2;                 /* fica por cima da seção Projetos, que sobe pra trás dela */
   background: var(--bg);
@@ -1007,8 +1007,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .js .project-media { clip-path: none; }
   .about-text .aw { opacity: 1; }
   .js .loader { display: none; }
-  .intro { height: auto; }
-  .intro-sticky { position: relative; }
-  .device { display: none; }
-  .intro-stage { transform: none !important; }
+  /* Foto que abre e notebook continuam: só andam junto com o dedo/rolagem
+     (nada se mexe sozinho), e muitos celulares ligam esta opção sem o dono
+     saber (economia de bateria, "remover animações") */
 }
