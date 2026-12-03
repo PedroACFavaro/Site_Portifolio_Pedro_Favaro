@@ -14,10 +14,8 @@
 
   var section = document.getElementById('computador');
   if (!section) return;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+  // (movimento reduzido não esconde mais: a cena só anda junto com a rolagem)
   function hideSection() { section.style.display = 'none'; }
-  if (reduceMotion) { hideSection(); return; }
 
   var started = false;
   // Sem internet (CDN fora) ou sem WebGL: a seção some e a página segue normal
